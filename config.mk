@@ -1,5 +1,5 @@
-VERSION = 2.0.1
-VERCODE = 4
+VERSION = 2.1
+VERCODE = 5
 
 SDK    ?= $(or $(ANDROID_HOME),$(HOME)/Android/Sdk)
 BT      = $(SDK)/build-tools/36.0.0
