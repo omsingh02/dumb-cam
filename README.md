@@ -1,7 +1,9 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/logo-dark.png">
-  <img src=".github/logo-light.png" alt="dumbcam" width="360">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/logo-dark.png">
+    <img src=".github/logo-light.png" alt="dumbcam" width="360">
+  </picture>
+</p>
 
 A dumb little camera for Android. Open it, take the picture, send it
 somewhere. It asks for the camera and nothing else, and it can't go online.
