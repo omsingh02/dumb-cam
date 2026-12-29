@@ -514,8 +514,9 @@ public final class DumbCam extends Activity implements SurfaceHolder.Callback {
 			long bytes;
 			try (ParcelFileDescriptor fd = cr.openFileDescriptor(uri, "w");
 					FileOutputStream out = new FileOutputStream(fd.getFileDescriptor())) {
-				if (gray) desaturate(jpeg).compress(Bitmap.CompressFormat.JPEG, Config.QUALITY, out);
-				else strip(jpeg, out.getChannel());
+				if (!gray) strip(jpeg, out.getChannel());
+				else if (!desaturate(jpeg).compress(Bitmap.CompressFormat.JPEG, Config.QUALITY, out))
+					throw new IOException("encode failed");
 				bytes = fd.getStatSize();
 			}
 			v.clear();
