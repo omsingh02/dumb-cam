@@ -3,8 +3,8 @@ include config.mk
 
 APK  = dumbcam.apk
 SRC  = DumbCam.java config.java
-RES  = res/drawable/icon.xml res/drawable/mark.xml
-MAXB = 24576
+RES  = res/drawable/icon.xml res/drawable/mark.xml res/drawable-nodpi/egg.webp
+MAXB = 32768
 
 all: $(APK)
 

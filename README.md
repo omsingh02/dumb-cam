@@ -1,68 +1,73 @@
-<p align="center"><img src=".github/banner.svg" alt="dumbcam: point, shoot, share" width="720"></p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/logo-dark.png">
+  <img src=".github/logo-light.png" alt="dumbcam" width="360">
+</picture>
 
-<p align="center">
-<a href="https://github.com/omsingh02/dumb-cam/actions/workflows/build.yml"><img src="https://github.com/omsingh02/dumb-cam/actions/workflows/build.yml/badge.svg" alt="build"></a>
-<a href="https://github.com/omsingh02/dumb-cam/releases/latest"><img src="https://img.shields.io/github/v/release/omsingh02/dumb-cam?color=ffb000&labelColor=000" alt="release"></a>
-</p>
+A dumb little camera for Android. Open it, take the picture, send it
+somewhere. It asks for the camera and nothing else, and it can't go online.
 
-A camera for photographing notes and sending them somewhere. One Java file,
-no dependencies, no Gradle, one permission, no network.
-
-## Numbers
-
-TECNO LH8n (Android 14), 1600×1200 colour, indoor light, median of 10 runs
-of [`bench.sh`](bench.sh):
-
-| | |
-|---|---|
-| signed APK | 20.8 kB |
-| launch to first window | 215 ms |
-| launch to live viewfinder | 677 ms |
-| shutter to file saved | 468 ms |
-| photo | 291 kB |
-| memory (PSS) | 48 MB |
-
-That phone's camera stuffs 255 kB of vendor debug data into every JPEG.
-dumbcam drops it on the way to disk, without re-encoding the picture.
+[Download the latest release](https://github.com/omsingh02/dumb-cam/releases/latest)
 
 ## Install
 
-Android 11 or newer. Get `dumbcam.apk` from the
-[latest release](https://github.com/omsingh02/dumb-cam/releases/latest):
+Android 11 or newer. Get `dumbcam.apk` from the release, then:
 
 ```sh
 sha256sum -c dumbcam.apk.sha256
-adb install dumbcam.apk
+adb install -r dumbcam.apk
 ```
 
 ## Use
 
+| to | do this |
+|---|---|
+| shoot | the egg, or a volume key |
+| focus and meter | tap the viewfinder |
+| change the width | `1280`, `1600` or `2560` |
+| switch to greyscale | `Colour` / `B&W` |
+| turn on the torch | `Light` |
+| send the last shot | `Share` |
+| open the last shot | tap the line above the buttons |
+
+Photos land in `Pictures/DumbCam` as `DUMB_<date>_<time>.jpg`.
+
+## Small and quick
+
+TECNO LH8n (Android 14), 1600×1200 colour, indoor light. Two sessions of
+[`bench.sh`](bench.sh); times and photo size are medians of 10, memory is one
+reading after the last shot.
+
 | | |
 |---|---|
-| shoot | shutter or volume keys |
-| focus and meter | tap the viewfinder |
-| `1280` | cycle the width: 1280, 1600, 2560 |
-| `RGB` / `B&W` | colour or greyscale |
-| `LIGHT` | torch |
-| `SHARE` | send the last shot |
-| status line | open the last shot |
+| signed APK | 29 kB |
+| launch to first window | 216 ms |
+| launch to live viewfinder | 600–680 ms |
+| shutter to file saved | 375–455 ms |
+| photo | 260–300 kB |
+| memory (PSS) | 60 MB |
 
-Photos land in `Pictures/DumbCam` as `NOTE_<date>_<time>.jpg`.
+That phone's camera stuffs 255 kB of vendor debug data into every JPEG.
+dumbcam drops it on the way to disk, without re-encoding the picture.
 
 ## Build
 
-Needs a JDK (17+), `make`, `zip`, and the Android SDK with
-`build-tools;36.0.0` and `platforms;android-36`. Set `ANDROID_HOME` if the
-SDK is not in `~/Android/Sdk`.
+One Java file and `make`. No Gradle, no dependencies. You need a JDK (17+),
+`zip`, and the Android SDK with `build-tools;36.0.0` and
+`platforms;android-36`. Set `ANDROID_HOME` if the SDK is not in
+`~/Android/Sdk`.
 
 ```sh
 make            # dumbcam.apk, signed with a key generated on first run
-make check      # fail if the APK exceeds 24 KiB
+make check      # fail if the APK exceeds 32 KiB
 make install    # adb install
 make bench      # the table above, on your phone
 ```
 
-To sign with your own key: `make clean all KS=my.keystore KSPASS=file:my.pass`.
+A build of your own can't update the released one, because the signing keys
+differ. Uninstall first, or sign with your key:
+`make clean all KS=my.keystore KSPASS=file:my.pass`.
+
+The icon is a Blender scene, [`art/egg.py`](art/egg.py).
 
 ## Configure
 
@@ -76,13 +81,13 @@ static final int FOCUS_MS = 3000;
 static final String DIR = "Pictures/DumbCam";
 ```
 
-## Not included
+## What it leaves out
 
-Zoom, video, front camera, gallery, edge detection, cropping, ML, filters,
-analytics, updates, or an `IMAGE_CAPTURE` handler for other apps. If you need
-one of these, fork it or use a bigger camera.
+Zoom, video, the front camera, a gallery, filters, ML, analytics, updates and
+an `IMAGE_CAPTURE` handler for other apps. If you need one of these, fork it
+or use a bigger camera.
 
-Uses the first back camera with 4:3 output. Tested on one phone so far.
+It uses the first back camera with 4:3 output. Tested on one phone so far.
 
 ## License
 

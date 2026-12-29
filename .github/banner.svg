@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" role="img" aria-label="dumbcam: point, shoot, share">
-  <rect width="960" height="240" rx="12" fill="#000"/>
-  <path fill="#fff" d="M64 56h50v20H84v30H64zM154 56h50v50h-20V76h-30zM184 134h20v50h-50v-20h30zM64 134h20v30h30v20H64z"/>
-  <circle cx="134" cy="120" r="30" fill="#ffb000"/>
-  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
-    <text x="256" y="128" font-size="84" font-weight="700" fill="#fff">dumbcam<tspan fill="#ffb000">_</tspan></text>
-    <text x="260" y="176" font-size="24" fill="#999">point, shoot, share. 21 kB of Android.</text>
-  </g>
-</svg>

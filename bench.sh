@@ -42,11 +42,11 @@ i=0
 while [ $i -lt "$n" ]; do
 	adb logcat -c
 	adb shell input keyevent KEYCODE_CAMERA
-	line=$(await 'dumbcam *: NOTE_')
+	line=$(await 'dumbcam *: DUMB_')
 	echo "$line" | sed 's/.* KB  \([0-9]*\) ms.*/\1/' >>"$tmp/shot"
 	echo "$line" | sed 's/.*  \([0-9]*\) KB.*/\1/' >>"$tmp/kb"
 	res=$(echo "$line" | sed 's/.*jpg \([^ ]*\) .*/\1/')
-	name=$(echo "$line" | sed 's/.*: \(NOTE_[^ ]*\) .*/\1/')
+	name=$(echo "$line" | sed 's/.*: \(DUMB_[^ ]*\) .*/\1/')
 	adb shell rm "/sdcard/Pictures/DumbCam/$name"
 	sleep 0.5
 	i=$((i + 1))

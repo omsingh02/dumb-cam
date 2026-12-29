@@ -72,9 +72,9 @@ import java.util.Comparator;
  */
 public final class DumbCam extends Activity implements SurfaceHolder.Callback {
 	private static final String TAG = "dumbcam";
-	private static final int ACCENT = 0xffffb000;
+	private static final int YOLK = 0xffffa200;
 	private static final DateTimeFormatter NAME =
-			DateTimeFormatter.ofPattern("'NOTE_'yyyyMMdd_HHmmss_SSS'.jpg'");
+			DateTimeFormatter.ofPattern("'DUMB_'yyyyMMdd_HHmmss_SSS'.jpg'");
 
 	/* set once in onCreate */
 	private CameraManager manager;
@@ -119,7 +119,7 @@ public final class DumbCam extends Activity implements SurfaceHolder.Callback {
 		try {
 			probe();
 		} catch (CameraAccessException | RuntimeException e) {
-			die("no usable back camera");
+			die("No usable back camera");
 			return;
 		}
 		layout();
@@ -157,7 +157,7 @@ public final class DumbCam extends Activity implements SurfaceHolder.Callback {
 	@Override
 	public void onRequestPermissionsResult(int code, String[] names, int[] results) {
 		if (permitted()) sync();
-		else die("camera permission required");
+		else die("Camera permission required");
 	}
 
 	@Override public void surfaceCreated(SurfaceHolder h) {}
@@ -241,14 +241,14 @@ public final class DumbCam extends Activity implements SurfaceHolder.Callback {
 		});
 
 		ring = new View(this);
-		ring.setBackground(oval(Color.TRANSPARENT, ACCENT, dp(2)));
+		ring.setBackground(oval(Color.TRANSPARENT, YOLK, dp(2)));
 		ring.setAlpha(0);
 
 		FrameLayout finder = new FrameLayout(this);
 		finder.addView(view, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER_HORIZONTAL));
 		finder.addView(ring, dp(64), dp(64));
 
-		info = text("tap to focus · volume keys shoot");
+		info = text("Tap to focus. Volume keys shoot.");
 		info.setOnClickListener(v -> send(Intent.ACTION_VIEW));
 
 		LinearLayout bar = new LinearLayout(this);
@@ -260,22 +260,22 @@ public final class DumbCam extends Activity implements SurfaceHolder.Callback {
 			close();
 			if (wanted && !opening) open();
 		}));
-		key(bar, gray ? "B&W" : "RGB", v -> cam.post(() -> {
+		key(bar, gray ? "B&W" : "Colour", v -> cam.post(() -> {
 			gray = !gray;
 			prefs.edit().putBoolean("gray", gray).apply();
-			label(v, gray ? "B&W" : "RGB", false);
+			label(v, gray ? "B&W" : "Colour", false);
 		}));
 		shutter = new View(this);
-		shutter.setContentDescription("shutter");
-		shutter.setBackground(oval(Color.WHITE, Color.GRAY, dp(4)));
+		shutter.setContentDescription("Shutter");
+		shutter.setBackground(oval(YOLK, Color.WHITE, dp(16))); /* a fried egg */
 		shutter.setOnClickListener(v -> shoot());
 		bar.addView(shutter, dp(72), dp(72));
-		key(bar, "LIGHT", v -> cam.post(() -> {
+		key(bar, "Light", v -> cam.post(() -> {
 			torch = !torch;
-			label(v, "LIGHT", torch);
+			label(v, "Light", torch);
 			stream();
 		}));
-		key(bar, "SHARE", v -> send(Intent.ACTION_SEND));
+		key(bar, "Share", v -> send(Intent.ACTION_SEND));
 
 		LinearLayout root = new LinearLayout(this);
 		root.setOrientation(LinearLayout.VERTICAL);
@@ -291,7 +291,7 @@ public final class DumbCam extends Activity implements SurfaceHolder.Callback {
 		TextView t = new TextView(this);
 		t.setText(s);
 		t.setTextColor(Color.WHITE);
-		t.setTypeface(Typeface.MONOSPACE);
+		t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
 		t.setGravity(Gravity.CENTER);
 		return t;
 	}
@@ -317,7 +317,7 @@ public final class DumbCam extends Activity implements SurfaceHolder.Callback {
 	private void label(View v, String s, boolean on) {
 		runOnUiThread(() -> {
 			((TextView) v).setText(s);
-			((TextView) v).setTextColor(on ? ACCENT : Color.WHITE);
+			((TextView) v).setTextColor(on ? YOLK : Color.WHITE);
 		});
 	}
 
@@ -368,7 +368,7 @@ public final class DumbCam extends Activity implements SurfaceHolder.Callback {
 		try {
 			startActivity(i);
 		} catch (ActivityNotFoundException e) {
-			say("no app can open this");
+			say("No app can open this");
 		}
 	}
 
@@ -383,8 +383,8 @@ public final class DumbCam extends Activity implements SurfaceHolder.Callback {
 					if (wanted) configure();
 					else close();
 				}
-				@Override public void onDisconnected(CameraDevice d) { lost(d, "camera taken"); }
-				@Override public void onError(CameraDevice d, int e) { lost(d, "camera error " + e); }
+				@Override public void onDisconnected(CameraDevice d) { lost(d, "Camera taken by another app"); }
+				@Override public void onError(CameraDevice d, int e) { lost(d, "Camera error " + e); }
 			}, cam);
 			opening = true;
 		} catch (CameraAccessException | SecurityException e) {
@@ -416,7 +416,7 @@ public final class DumbCam extends Activity implements SurfaceHolder.Callback {
 							stream();
 						}
 						@Override public void onConfigureFailed(CameraCaptureSession c) {
-							say("camera setup failed");
+							say("Camera setup failed");
 						}
 					}));
 		} catch (CameraAccessException | RuntimeException e) {
@@ -482,7 +482,7 @@ public final class DumbCam extends Activity implements SurfaceHolder.Callback {
 	private void capture(int degrees) {
 		if (busy) return;
 		if (session == null) {
-			say("camera not ready");
+			say("Camera not ready");
 			return;
 		}
 		try {
@@ -581,7 +581,7 @@ public final class DumbCam extends Activity implements SurfaceHolder.Callback {
 	private void fail(Exception e) {
 		Log.e(TAG, "failed", e);
 		busy = false;
-		say("error: " + e.getMessage());
+		say("Error: " + e.getMessage());
 	}
 
 	private final CameraCaptureSession.CaptureCallback still =
@@ -589,7 +589,7 @@ public final class DumbCam extends Activity implements SurfaceHolder.Callback {
 		@Override public void onCaptureFailed(CameraCaptureSession s, CaptureRequest r,
 				CaptureFailure f) {
 			busy = false;
-			say("capture failed");
+			say("Capture failed");
 		}
 	};
 
