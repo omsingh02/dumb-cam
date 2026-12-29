@@ -1,4 +1,5 @@
 build/
+config.java
 *.apk
-*.idsig
+*.sha256
 *.keystore
